@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Reel 57</title><style>html,body{margin:0;background:#000}canvas{height:100vh;display:block;margin:auto}</style></head>
+<body><canvas id="c"></canvas><script src="engine.js"></script><script src="data.js"></script><script>
+const {C,W,H,CX,SANS,MONO,clamp01,lerp,prog,outCubic,inOut,outExpo,words,rr,chip,box,label,toggle,arrow,tick,cross,code,mix}=K;
+const ctr=P=>[P.x+P.w/2,P.y+P.h/2];
+const D = DATA['57'];
+function db(c, x, y, s = 1, col = C.blue, a = 1) {   // database cylinder
+  c.save(); c.globalAlpha *= a; c.lineWidth = 5; c.strokeStyle = col; c.fillStyle = col + '22'; const w = 110 * s, h = 140 * s, e = 26 * s;
+  c.beginPath(); c.ellipse(x, y - h / 2, w / 2, e, 0, Math.PI, 0); c.lineTo(x + w / 2, y + h / 2); c.ellipse(x, y + h / 2, w / 2, e, 0, 0, Math.PI); c.closePath(); c.fill(); c.stroke();
+  c.beginPath(); c.ellipse(x, y - h / 2, w / 2, e, 0, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.ellipse(x, y, w / 2, e, 0, 0, Math.PI); c.stroke(); c.restore();
+}
+function person(c, x, y, col, a = 1, s = 1) { c.save(); c.globalAlpha *= a; c.fillStyle = col; c.beginPath(); c.arc(x, y - 50 * s, 28 * s, 0, 7); c.fill(); rr(c, x - 45 * s, y - 12 * s, 90 * s, 80 * s, 40 * s); c.fill(); c.restore(); }
+function door(c, x, y, open, col = C.blue) {   // doorway with a leaf that swings open
+  const w = 220, h = 360; c.save(); c.lineWidth = 6; c.strokeStyle = col; rr(c, x - w / 2, y - h / 2, w, h, 18); c.fillStyle = '#0A0E14'; c.fill(); c.stroke();
+  const lw = w * (1 - 0.82 * open); c.fillStyle = C.panel2; rr(c, x - w / 2 + 6, y - h / 2 + 6, lw - 12, h - 12, 12); c.fill(); c.strokeStyle = C.line; c.lineWidth = 3; c.stroke();
+  if (lw > 60) { c.fillStyle = C.amber; c.beginPath(); c.arc(x - w / 2 + lw - 34, y + 10, 9, 0, 7); c.fill(); } c.restore();
+}
+REEL({ pillar: D.pillar, lines: D.lines, shots: [
+ { head: 'PostgreSQL, inside Fabric.', panel: [60, 480, 840, 740, 36], draw(c, lt, P) {
+   const [cx] = ctr(P); const y = P.y + 330; door(c, cx + 150, y, inOut(prog(lt, 0.3, 1.6)));
+   const k = inOut(prog(lt, 1.0, 2.6)); db(c, lerp(P.x + 150, cx + 150, k), y + 40, 1, C.blue, 1 - prog(lt, 2.6, 3.0) * 0.4);
+   label(c, 'PostgreSQL', lerp(P.x + 150, cx + 150, k), y + 170, { size: 30, weight: 700, color: C.blue });
+   label(c, 'Who is allowed in?', cx, P.y + P.h - 90, { size: 40, weight: 800, color: C.amber, a: prog(lt, 3.2, 3.8) });
+ }},
+ { head: 'Fabric HorizonDB.', panel: [60, 480, 840, 740, 36], draw(c, lt, P) {
+   const x = P.x + 40, w = P.w - 80; label(c, '+ New item', x, P.y + 70, { size: 32, weight: 800, align: 'left' });
+   box(c, x, P.y + 110, w, 80, { fill: '#0A0E14', r: 16 }); const s = 'HorizonDB'; const n = Math.floor(s.length * prog(lt, 0.3, 1.2));
+   label(c, s.slice(0, n) + (Math.floor(lt * 2.5) % 2 && n < s.length ? '|' : ''), x + 24, P.y + 150, { size: 32, align: 'left', font: MONO });
+   [['Lakehouse', C.muted], ['Warehouse', C.muted], ['HorizonDB database (preview)', C.blue]].forEach(([t, col], i) => { const y = P.y + 290 + i * 130, hi = i === 2, a = outCubic(prog(lt, 1.2 + i * 0.25, 1.7 + i * 0.25));
+     box(c, x, y - 50, w, 100, { fill: hi ? C.blue + '22' : C.panel2, stroke: hi ? C.blue : C.line, r: 16, a, lw: hi ? 4 : 3 }); db(c, x + 60, y, 0.32, col, a); label(c, t, x + 120, y, { size: 32, weight: hi ? 800 : 500, align: 'left', a, color: hi ? C.text : C.muted }); });
+   chip(c, P.x + P.w / 2, P.y + P.h - 60, 'Public preview', C.amber, prog(lt, 2.5, 3.0), { size: 28 });
+ }},
+ { head: 'Fabric runs the compute.', panel: [60, 480, 840, 740, 36], draw(c, lt, P) {
+   const x0 = P.x + 80, base = P.y + 470, n = 12; const lvl = i => { const t = lt - i * 0.08; if (t > 5.0) return 0.04; return 0.35 + 0.5 * Math.max(0, Math.sin(t * 1.3)) * (1 - prog(t, 3.8, 5.0)); };
+   for (let i = 0; i < n; i++) { const h = 330 * lvl(i); box(c, x0 + i * 58, base - h, 40, h, { fill: (lt > 5.2 ? C.dim : C.teal) + 'CC', stroke: null, r: 8 }); }
+   c.save(); c.strokeStyle = C.line; c.lineWidth = 3; c.beginPath(); c.moveTo(x0 - 20, base + 6); c.lineTo(P.x + P.w - 60, base + 6); c.stroke(); c.restore();
+   label(c, 'scales with demand', P.x + P.w / 2, base + 80, { size: 32, color: C.teal, a: prog(lt, 0.8, 1.3) });
+   chip(c, P.x + P.w / 2, base + 180, 'Idle: paused (scale to zero, where enabled)', C.muted, prog(lt, 5.2, 5.7), { size: 26 });
+ }},
+ { head: 'Three ways in and out.', panel: [60, 480, 840, 740, 36], draw(c, lt, P) {
+   const [cx] = ctr(P), cy = P.y + 390; db(c, cx, cy, 0.9, C.blue); label(c, 'HorizonDB', cx, cy + 120, { size: 30, weight: 800 });
+   const nodes = [[cx, P.y + 140, 'One Lake', 'Mirroring', 1, C.teal], [P.x + 175, P.y + 620, 'Fabric data', 'Federated queries (read)', -1, C.purple], [P.x + P.w - 175, P.y + 620, 'Copy job', 'Loads results in', -1, C.green]];
+   nodes.forEach(([x, y, t, s, dir, col], i) => { const t0 = 0.5 + i * 1.8, k = inOut(prog(lt, t0, t0 + 1.0)), a = outCubic(prog(lt, t0, t0 + 0.4));
+     const fx = dir > 0 ? cx : x, fy = dir > 0 ? cy - 110 : y - 50, tx = dir > 0 ? x : cx + (x < cx ? -70 : 70), ty = dir > 0 ? y + 50 : cy + 40;
+     arrow(c, fx, fy, tx, ty, k, col, 6); box(c, x - 150, y - 45, 300, 90, { fill: col + '22', stroke: col, r: 45, a }); label(c, t, x, y, { size: 30, weight: 800, a });
+     label(c, s, x, y + (dir > 0 ? -70 : 80), { size: 26, color: col, a: prog(lt, t0 + 0.6, t0 + 1.0) }); });
+ }},
+ { head: 'Who gets in?', panel: [60, 480, 840, 740, 36], draw(c, lt, P) {
+   const [cx] = ctr(P), y = P.y + 300; door(c, cx, y, 1, C.green);
+   const who = [['Creator', C.green, true], ['Colleague', C.muted, false], ['Service principal', C.muted, false]];
+   who.forEach(([n, col, ok], i) => { const x0 = P.x + 140 + i * 280, k = ok ? inOut(prog(lt, 1.2, 2.6)) : 0, a = outCubic(prog(lt, 0.2 + i * 0.2, 0.6 + i * 0.2));
+     const x = ok ? lerp(x0, cx, k) : x0, yy = ok ? lerp(P.y + 590, y + 40, k) : P.y + 590; person(c, x, yy, col, a * (ok ? 1 - prog(lt, 2.6, 3.0) * 0.5 : 1), 0.9);
+     label(c, n, x0, P.y + 690, { size: 28, weight: 700, color: ok ? C.green : C.muted, a });
+     if (!ok) cross(c, x0 + 55, P.y + 520, prog(lt, 3.2 + i * 0.4, 3.6 + i * 0.4), C.red, 1); });
+   label(c, 'only the creator can connect', cx, P.y + 90, { size: 32, weight: 700, color: C.green, a: prog(lt, 2.8, 3.3) });
+ }},
+ { head: 'Test now, production later.', panel: [60, 560, 840, 560, 36], draw(c, lt, P) {
+   const x = P.x + 40, w = P.w - 80;
+   [['Test workspace, synthetic data', C.green, true], ['Production', C.red, false]].forEach(([t, col, ok], i) => { const y = P.y + 150 + i * 200, a = outCubic(prog(lt, 0.2 + i * 0.9, 0.7 + i * 0.9));
+     box(c, x, y - 70, w, 140, { fill: col + '18', stroke: col, r: 20, a }); if (ok) tick(c, x + 60, y, prog(lt, 0.5, 0.9), col); else cross(c, x + 60, y, prog(lt, 1.3, 1.7), col);
+     label(c, t, x + 120, y, { size: 36, weight: 700, align: 'left', a }); });
+ }},
+ { head: '', panel: [60, 600, 840, 700, 40], draw(c, lt, P) {
+   const [cx, cy] = ctr(P); words(c, "That's the ProBI way.", cx, cy - 120, lt, { size: 64, weight: 800, t0: 0.1, grad: true });
+   words(c, 'See you in the next build.', cx, cy, lt, { size: 46, weight: 600, color: C.muted, t0: 0.9 });
+ }},
+]});
+</script></body></html>

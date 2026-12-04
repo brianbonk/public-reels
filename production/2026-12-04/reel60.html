@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Reel 60</title><style>html,body{margin:0;background:#000}canvas{height:100vh;display:block;margin:auto}</style></head>
+<body><canvas id="c"></canvas><script src="engine.js"></script><script src="data.js"></script><script>
+const {C,W,H,CX,SANS,MONO,clamp01,lerp,prog,outCubic,inOut,outExpo,words,rr,chip,box,label,toggle,arrow,tick,cross,code,mix}=K;
+const ctr=P=>[P.x+P.w/2,P.y+P.h/2];
+const D = DATA['60'];
+function node(c, x, y, t, col, a = 1) { box(c, x - 105, y - 38, 210, 76, { fill: col + '22', stroke: col, r: 16, a }); label(c, t, x, y, { size: 26, weight: 700, a }); }
+function graph(c, ox, oy, a = 1, gw = null) {   // small mapping data flow graph, origin top-left
+  const N = [[ox + 110, oy + 60, 'Source', C.teal], [ox + 110, oy + 230, 'Source', C.teal], [ox + 360, oy + 145, 'Join', C.purple], [ox + 360, oy + 320, 'Derived col', C.purple], [ox + 600, oy + 320, 'Sink', C.green]];
+  c.save(); c.globalAlpha *= a; c.strokeStyle = C.muted; c.lineWidth = 4; [[0, 2], [1, 2], [2, 3], [3, 4]].forEach(([i, j]) => { c.beginPath(); c.moveTo(N[i][0] + 105, N[i][1]); c.lineTo(N[j][0] - 105, N[j][1]); c.stroke(); }); c.restore();
+  N.forEach(([x, y, t, col]) => node(c, x, y, t, col, a)); return N;
+}
+REEL({ pillar: D.pillar, lines: D.lines, shots: [
+ { head: 'No rewrite needed.', panel: [60, 480, 840, 740, 36], draw(c, lt, P) {
+   const k = inOut(prog(lt, 1.0, 3.2)), fx = P.x + 190, fy = lerp(P.y + 95, P.y + 445, k);
+   box(c, P.x + 30, P.y + 40, P.w - 60, 290, { fill: 'transparent', stroke: C.blue, r: 20 }); label(c, 'Azure Data Factory', P.x + 60, P.y + 76, { size: 26, color: C.blue, align: 'left' });
+   box(c, P.x + 30, P.y + 380, P.w - 60, 320, { fill: C.green + '10', stroke: C.green, r: 20, a: prog(lt, 0.4, 0.9) }); label(c, 'Fabric  ·  Dataflow Gen2', P.x + 60, P.y + 416, { size: 26, color: C.green, align: 'left', a: prog(lt, 0.4, 0.9) });
+   c.save(); c.translate(fx, fy); c.scale(0.62, 0.62); graph(c, 0, 0, 1); c.restore();
+   const g = prog(lt, 4.0, 4.6); if (g > 0) { chip(c, P.x + P.w / 2 - 40, P.y + 200, 'Source via gateway', C.red, g, { size: 28 }); cross(c, P.x + P.w / 2 + 190, P.y + 200, prog(lt, 4.6, 5.0), C.red); label(c, 'stays behind', P.x + P.w / 2, P.y + 280, { size: 26, color: C.red, a: prog(lt, 4.8, 5.2) }); }
+ }},
+ { head: 'Generally available.', panel: [60, 520, 840, 660, 36], draw(c, lt, P) {
+   const [cx] = ctr(P); chip(c, cx, P.y + 110, 'GA', C.green, prog(lt, 0.1, 0.5), { size: 40 });
+   words(c, 'Mapping data flow transforms in Dataflow Gen2', cx, P.y + 250, lt, { size: 44, weight: 800, t0: 0.3, maxW: 740 });
+   label(c, 'Built-in migration from', cx, P.y + 470, { size: 30, color: C.muted, a: prog(lt, 2.4, 2.9) });
+   label(c, 'Data Factory  ·  Synapse', cx, P.y + 530, { size: 36, weight: 700, a: prog(lt, 2.7, 3.2) });
+ }},
+ { head: 'Same canvas, on Spark.', panel: [60, 480, 840, 740, 36], draw(c, lt, P) {
+   graph(c, P.x + 50, P.y + 60, outCubic(prog(lt, 0.1, 0.6)));
+   const k = inOut(prog(lt, 1.2, 2.2)); box(c, P.x + 40, P.y + 500, (P.w - 80) * k, 90, { fill: C.blue + '22', stroke: C.blue, r: 18 }); if (k > 0.6) label(c, 'Pipeline  ›  Dataflow activity', P.x + 70, P.y + 545, { size: 28, weight: 700, align: 'left', a: prog(lt, 1.8, 2.3) });
+   box(c, P.x + 40, P.y + 620, (P.w - 80) * inOut(prog(lt, 2.4, 3.2)), 70, { fill: C.amber + '22', stroke: C.amber, r: 18 }); label(c, 'Spark', P.x + P.w / 2, P.y + 655, { size: 28, weight: 800, color: C.amber, a: prog(lt, 3.0, 3.4) });
+ }},
+ { head: 'Before you promise a date.', panel: [240, 560, 480, 480, 240], draw(c, lt, P) {
+   const [cx, cy] = ctr(P); label(c, '4', cx, cy - 20, { size: 220, weight: 800, color: C.amber, a: outCubic(prog(lt, 0.1, 0.6)) }); label(c, 'things to check', cx, cy + 120, { size: 32, color: C.muted, a: prog(lt, 0.6, 1.1) });
+ }},
+ { head: 'Not supported.', panel: [60, 480, 840, 740, 36], draw(c, lt, P) {
+   [['On-premises + VNet gateways', ''], ['Managed private endpoints', 'at GA'], ['Flowlets', ''], ['User defined functions', '']].forEach(([t, s], i) => { const y = P.y + 110 + i * 165, t0 = [0.3, 3.0, 6.2, 7.2][i], a = outCubic(prog(lt, t0, t0 + 0.5));
+     box(c, P.x + 40, y - 62, P.w - 80, 124, { fill: C.red + '14', stroke: C.red + '99', r: 20, a }); cross(c, P.x + 105, y, prog(lt, t0 + 0.3, t0 + 0.8), C.red);
+     label(c, t, P.x + 160, y - (s ? 14 : 0), { size: 34, weight: 700, align: 'left', a }); if (s) label(c, s, P.x + 160, y + 30, { size: 26, color: C.muted, align: 'left', a }); });
+ }},
+ { head: 'Pipeline only.', panel: [60, 520, 840, 660, 36], draw(c, lt, P) {
+   const [cx] = ctr(P); box(c, P.x + 40, P.y + 80, P.w - 80, 150, { fill: C.blue + '18', stroke: C.blue, r: 22, a: prog(lt, 0.1, 0.5) });
+   label(c, 'Pipeline', P.x + 80, P.y + 120, { size: 26, color: C.blue, align: 'left', a: prog(lt, 0.1, 0.5) }); node(c, cx, P.y + 170, 'Dataflow activity', C.blue, prog(lt, 0.4, 0.8));
+   arrow(c, cx, P.y + 230, cx, P.y + 340, inOut(prog(lt, 0.8, 1.5)), C.green); node(c, cx, P.y + 390, 'MDF transforms', C.purple, prog(lt, 1.2, 1.6)); tick(c, cx + 150, P.y + 390, prog(lt, 1.5, 1.9), C.green);
+   chip(c, cx, P.y + 540, 'Run on its own', C.muted, prog(lt, 2.2, 2.6), { size: 30, strike: prog(lt, 2.7, 3.3) });
+ }},
+ { head: '', panel: [60, 560, 840, 740, 40], draw(c, lt, P) {
+   const [cx, cy] = ctr(P); words(c, 'Inventory first, migrate second.', cx, cy - 190, lt, { size: 48, weight: 800, t0: 0.1, color: C.amber, maxW: 760 });
+   words(c, 'Get your data right,', cx, cy - 50, lt, { size: 58, weight: 800, t0: 1.4, grad: true }); words(c, 'get your time back.', cx, cy + 30, lt, { size: 58, weight: 800, t0: 1.9, grad: true });
+ }},
+]});
+</script></body></html>

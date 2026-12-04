@@ -1,0 +1,62 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Reel 55</title><style>html,body{margin:0;background:#000}canvas{height:100vh;display:block;margin:auto}</style></head>
+<body><canvas id="c"></canvas><script src="engine.js"></script><script src="data.js"></script><script>
+const {C,W,H,CX,SANS,MONO,clamp01,lerp,prog,outCubic,inOut,outExpo,words,rr,chip,box,label,toggle,arrow,tick,cross,code,mix}=K;
+const ctr=P=>[P.x+P.w/2,P.y+P.h/2];
+const D = DATA['55'];
+const NAME = 'Skandinavisk Data og Analyse Raadgivning Holding ApS';
+REEL({ pillar: D.pillar, lines: D.lines, shots: [
+ { head: 'varchar(50) is full.', panel: [60, 480, 840, 740, 36], draw(c, lt, P) {
+   const [cx] = ctr(P); const x0 = P.x + 40, y0 = P.y + 60;
+   label(c, 'dbo.Customer', x0, y0, { size: 32, color: C.muted, align: 'left', font: MONO });
+   box(c, x0, y0 + 40, P.w - 80, 84, { fill: C.panel2, r: 14 });
+   label(c, 'CustomerName  varchar(50)', x0 + 24, y0 + 82, { size: 32, align: 'left', font: MONO, color: C.purple });
+   ['Jensen ApS', 'Nordlys A/S', 'Bager Hansen'].forEach((n, i) => { const y = y0 + 170 + i * 92; box(c, x0, y - 38, P.w - 80, 76, { fill: 'transparent', stroke: C.line, r: 12 }); label(c, n, x0 + 24, y, { size: 32, align: 'left', font: MONO }); });
+   const y = y0 + 170 + 3 * 92, k = prog(lt, 0.6, 2.6), n = Math.floor(NAME.length * k), over = n > 50;
+   box(c, x0, y - 38, P.w - 80, 76, { fill: over ? C.red + '22' : 'transparent', stroke: over ? C.red : C.blue, r: 12, lw: 4 });
+   c.save(); rr(c, x0, y - 60, P.w - 20, 120, 0); c.clip(); label(c, NAME.slice(0, n), x0 + 24, y, { size: 32, align: 'left', font: MONO }); c.restore();
+   label(c, n + ' / 50', P.x + P.w - 40, y + 90, { size: 36, weight: 800, align: 'right', color: over ? C.red : C.muted, font: MONO });
+ }},
+ { head: 'The old way.', panel: [60, 480, 840, 740, 36], draw(c, lt, P) {
+   code(c, ['-- rebuild the whole table', 'CREATE TABLE dbo.Customer_v2', 'AS SELECT', '  CAST(CustomerName', '    AS varchar(200)) AS ...', 'FROM dbo.Customer;', '', 'DROP TABLE dbo.Customer;', "EXEC sp_rename ..."], P.x + 40, P.y + 80, lt, { size: 32, cps: 55, t0: 0.2 });
+   chip(c, P.x + P.w / 2, P.y + P.h - 70, 'create table as select', C.amber, prog(lt, 2.4, 2.9), { size: 30 });
+ }},
+ { head: 'Now it is one line.', panel: [60, 560, 840, 560, 36], draw(c, lt, P) {
+   code(c, ['ALTER TABLE dbo.Customer', '  ALTER COLUMN CustomerName', '  varchar(200);'], P.x + 50, P.y + 110, lt, { size: 38, cps: 30, t0: 0.15 });
+   const k = prog(lt, 2.7, 3.3); if (k > 0) { label(c, 'Commands completed', P.x + 110, P.y + P.h - 90, { size: 32, color: C.green, align: 'left', a: k }); tick(c, P.x + 72, P.y + P.h - 92, prog(lt, 2.7, 3.2), C.green, 1); }
+ }},
+ { head: 'Metadata only.', panel: [60, 480, 840, 740, 36], draw(c, lt, P) {
+   const [cx] = ctr(P); const x0 = P.x + 60, bw = P.w - 120, y = P.y + 120; const k = inOut(prog(lt, 0.4, 2.2)); const v = Math.round(lerp(50, 200, k));
+   label(c, 'CustomerName', x0, y - 20, { size: 32, color: C.muted, align: 'left', font: MONO, base: 'alphabetic' });
+   box(c, x0, y, bw, 70, { fill: C.panel2, r: 35 }); box(c, x0, y, bw * lerp(0.25, 1, k), 70, { fill: C.blue + '55', stroke: C.blue, r: 35 });
+   label(c, 'varchar(' + v + ')', x0 + 30, y + 36, { size: 34, weight: 700, align: 'left', font: MONO });
+   label(c, 'Parquet files', cx, y + 200, { size: 32, color: C.muted });
+   for (let i = 0; i < 4; i++) { const fx = cx - 300 + i * 160, fy = y + 250; box(c, fx, fy, 120, 150, { fill: C.panel2, stroke: C.teal, r: 12 }); c.save(); c.fillStyle = C.teal + '55'; for (let j = 0; j < 4; j++) c.fillRect(fx + 20, fy + 30 + j * 26, 80, 10); c.restore(); }
+   chip(c, cx, y + 500, '0 files rewritten', C.green, prog(lt, 2.4, 2.9), { size: 32 });
+   chip(c, P.x + P.w - 110, P.y + 64, 'Preview', C.amber, prog(lt, 0.2, 0.7), { size: 28 });
+ }},
+ { head: 'The rule: only wider.', panel: [60, 480, 840, 740, 36], draw(c, lt, P) {
+   const rows = [['smallint', 'int'], ['int', 'bigint'], ['decimal(10,2)', 'decimal(14,2)'], ['varchar(50)', 'varchar(200)']];
+   rows.forEach((r, i) => { const y = P.y + 120 + i * 150, a = outCubic(prog(lt, 0.3 + i * 0.75, 0.8 + i * 0.75)); if (a <= 0) return;
+     box(c, P.x + 40, y - 50, 300, 100, { fill: C.panel2, r: 18, a }); label(c, r[0], P.x + 190, y, { size: 32, font: MONO, a, color: C.purple });
+     arrow(c, P.x + 360, y, P.x + 470, y, a, C.green, 6); box(c, P.x + 490, y - 50, 310, 100, { fill: C.green + '22', stroke: C.green, r: 18, a }); label(c, r[1], P.x + 645, y, { size: 32, font: MONO, a, color: C.text }); });
+ }},
+ { head: 'Not allowed.', panel: [60, 520, 840, 660, 36], draw(c, lt, P) {
+   ['Shrink a column', 'Change its collation', 'NULL  to  NOT NULL'].forEach((s, i) => { const y = P.y + 140 + i * 170, a = outCubic(prog(lt, 0.3 + i * 0.9, 0.8 + i * 0.9)); if (a <= 0) return;
+     box(c, P.x + 40, y - 60, P.w - 80, 120, { fill: C.red + '14', stroke: C.red + '88', r: 20, a }); cross(c, P.x + 110, y, prog(lt, 0.5 + i * 0.9, 1 + i * 0.9), C.red, 1.1); label(c, s, P.x + 170, y, { size: 40, weight: 700, align: 'left', a }); });
+ }},
+ { head: 'Mind the lock.', panel: [60, 480, 840, 740, 36], draw(c, lt, P) {
+   const [cx] = ctr(P), y = P.y + 230, k = outCubic(prog(lt, 0.1, 0.8));
+   c.save(); c.globalAlpha = k; c.lineWidth = 16; c.strokeStyle = C.amber; c.beginPath(); c.arc(cx, y - 40 - (1 - prog(lt, 0.9, 1.4)) * 30, 70, Math.PI, 0); c.stroke(); box(c, cx - 110, y - 40, 220, 170, { fill: C.amber, stroke: null, r: 24 }); c.fillStyle = C.panel; c.beginPath(); c.arc(cx, y + 35, 20, 0, Math.PI * 2); c.fill(); c.restore();
+   chip(c, cx, y + 230, 'SCH-M schema lock', C.amber, prog(lt, 0.8, 1.3), { size: 32, mono: true });
+   const ty = y + 380, x0 = P.x + 60, tw = P.w - 120; const a = prog(lt, 1.6, 2.1);
+   label(c, '01:00', x0, ty - 50, { size: 28, color: C.muted, align: 'left', a, font: MONO }); label(c, '05:00', x0 + tw, ty - 50, { size: 28, color: C.muted, align: 'right', a, font: MONO });
+   box(c, x0, ty, tw, 40, { fill: C.panel2, r: 20, a }); box(c, x0, ty, tw * 0.75 * outCubic(prog(lt, 1.8, 3.0)), 40, { fill: C.blue + '88', stroke: null, r: 20, a });
+   label(c, 'nightly load', x0 + 20, ty + 85, { size: 30, color: C.blue, align: 'left', a });
+   const b = prog(lt, 3.0, 3.4); if (b > 0) { cross(c, x0 + tw * 0.45, ty + 20, b, C.red, 1.2); label(c, 'not here', x0 + tw * 0.45, ty + 85, { size: 30, color: C.red, a: b }); }
+ }},
+ { head: '', panel: [60, 600, 840, 700, 40], draw(c, lt, P) {
+   const [cx, cy] = ctr(P); words(c, "That's the ProBI way.", cx, cy - 120, lt, { size: 64, weight: 800, t0: 0.1, grad: true });
+   words(c, 'See you in the next build.', cx, cy, lt, { size: 46, weight: 600, color: C.muted, t0: 0.9 });
+ }},
+]});
+</script></body></html>

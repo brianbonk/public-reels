@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Reel 56</title><style>html,body{margin:0;background:#000}canvas{height:100vh;display:block;margin:auto}</style></head>
+<body><canvas id="c"></canvas><script src="engine.js"></script><script src="data.js"></script><script>
+const {C,W,H,CX,SANS,MONO,clamp01,lerp,prog,outCubic,inOut,outExpo,words,rr,chip,box,label,toggle,arrow,tick,cross,code,mix}=K;
+const ctr=P=>[P.x+P.w/2,P.y+P.h/2];
+const D = DATA['56'];
+function row(c, x, y, w, title, sub, on, a = 1, hi = null) {
+  box(c, x, y - 80, w, 160, { fill: C.panel2, stroke: hi || C.line, r: 22, a, lw: hi ? 4 : 3 });
+  c.save(); c.globalAlpha *= a; c.font = `700 32px ${SANS}`; c.fillStyle = C.text; c.textBaseline = 'middle';
+  const ws = title.split(' '); let l1 = '', l2 = ''; ws.forEach(t => { if (!l2 && c.measureText(l1 + ' ' + t).width < w - 220) l1 = (l1 ? l1 + ' ' : '') + t; else l2 = (l2 ? l2 + ' ' : '') + t; });
+  c.fillText(l1, x + 30, l2 ? y - 36 : y - 18); if (l2) c.fillText(l2, x + 30, y + 4);
+  c.font = `500 26px ${SANS}`; c.fillStyle = C.muted; c.fillText(sub, x + 30, l2 ? y + 46 : y + 28); c.restore();
+  toggle(c, x + w - 90, y, on, a);
+}
+const NEW = 'Users can access Microsoft Copilot available in Power BI and Fabric', OLD = 'Standalone, cross-item Power BI Copilot experience';
+REEL({ pillar: D.pillar, lines: D.lines, shots: [
+ { head: 'Two switches swapped.', panel: [60, 480, 840, 720, 36], draw(c, lt, P) {
+   const s = inOut(prog(lt, 1.0, 2.8)), x = P.x + 30, w = P.w - 60;
+   label(c, 'Admin portal  ›  Tenant settings  ›  Copilot', x + 10, P.y + 70, { size: 26, color: C.muted, align: 'left' });
+   const yA = lerp(P.y + 250, P.y + 480, s), yB = lerp(P.y + 480, P.y + 250, s);
+   row(c, x, yA, w, OLD, s < 0.5 ? 'On' : 'Off by default', 1 - inOut(prog(lt, 1.6, 2.4)));
+   row(c, x, yB, w, NEW, s < 0.5 ? 'Off' : 'On by default', inOut(prog(lt, 1.6, 2.4)), 1, s > 0.5 ? C.green : null);
+ }},
+ { head: 'From 8 December: on.', panel: [60, 520, 840, 640, 36], draw(c, lt, P) {
+   const [cx] = ctr(P); row(c, P.x + 30, P.y + 190, P.w - 60, NEW, 'New Microsoft Copilot entry point', 1, 1, C.green);
+   chip(c, cx, P.y + 390, 'Default: On from 8 Dec 2026', C.green, prog(lt, 0.8, 1.3), { size: 32 });
+   chip(c, cx, P.y + 500, 'Preview', C.amber, prog(lt, 1.4, 1.9), { size: 28 });
+ }},
+ { head: 'The old one: off.', panel: [60, 560, 840, 520, 36], draw(c, lt, P) {
+   const [cx] = ctr(P); row(c, P.x + 30, P.y + 180, P.w - 60, OLD, 'Standalone, Teams and mobile', 1 - inOut(prog(lt, 0.4, 1.1)), 1, C.red);
+   chip(c, cx, P.y + 380, 'Default: Off from 8 Dec 2026', C.red, prog(lt, 1.0, 1.5), { size: 32 });
+ }},
+ { head: 'Until 15 January.', panel: [60, 480, 840, 740, 36], draw(c, lt, P) {
+   const x0 = P.x + 90, x1 = P.x + P.w - 90, y = P.y + 330, k = inOut(prog(lt, 0.3, 3.0));
+   c.save(); c.strokeStyle = C.line; c.lineWidth = 8; c.lineCap = 'round'; c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+   c.strokeStyle = C.amber; c.beginPath(); c.moveTo(x0, y); c.lineTo(lerp(x0, x1, k), y); c.stroke(); c.restore();
+   [[x0, '8 Dec', 'defaults flip', C.green, 0.2], [x1, '15 Jan 2027', 'retired', C.red, 2.8]].forEach(([x, d, s, col, t]) => { const a = outCubic(prog(lt, t, t + 0.5));
+     c.save(); c.globalAlpha = a; c.fillStyle = col; c.beginPath(); c.arc(x, y, 18, 0, 7); c.fill(); c.restore(); label(c, d, x, y - 70, { size: 36, weight: 800, a }); label(c, s, x, y + 70, { size: 28, color: col, a }); });
+   label(c, 'Re-enable the standalone one?', P.x + P.w / 2, P.y + 520, { size: 32, color: C.muted, a: prog(lt, 1.0, 1.5) });
+   label(c, 'Only until 15 January.', P.x + P.w / 2, P.y + 570, { size: 32, weight: 700, a: prog(lt, 1.3, 1.8) });
+   chip(c, P.x + P.w / 2, P.y + 660, 'Standalone + App Copilot retire', C.red, prog(lt, 3.4, 3.9), { size: 28 });
+ }},
+ { head: 'This one stays.', panel: [60, 480, 840, 740, 36], draw(c, lt, P) {
+   const x = P.x + 40, y = P.y + 60, w = P.w - 80, h = P.h - 120; box(c, x, y, w, h, { fill: '#0F141B', r: 18 });
+   for (let i = 0; i < 4; i++) { const bh = [180, 260, 140, 220][i] * outCubic(prog(lt, 0.2 + i * 0.1, 0.9 + i * 0.1)); box(c, x + 40 + i * 90, y + h - 80 - bh, 60, bh, { fill: C.blue + 'AA', stroke: null, r: 8 }); }
+   const pw = 300, px = x + w - pw, k = outCubic(prog(lt, 0.5, 1.2)); box(c, px, y, pw, h, { fill: C.panel2, stroke: C.purple, r: 18, a: k, lw: 4 });
+   label(c, 'Copilot', px + 30, y + 50, { size: 32, weight: 800, color: C.purple, align: 'left', a: k });
+   [120, 200, 280].forEach((yy, i) => box(c, px + 24, y + yy, pw - 48 - i * 30, 50, { fill: C.purple + '33', stroke: null, r: 12, a: prog(lt, 0.9 + i * 0.2, 1.3 + i * 0.2) }));
+   chip(c, P.x + P.w / 2, P.y + P.h - 30 - 20, 'Report pane: not retiring', C.green, prog(lt, 1.2, 1.7), { size: 28 });
+ }},
+ { head: 'This week.', panel: [60, 480, 840, 740, 36], draw(c, lt, P) {
+   ['Open Tenant settings', 'Decide who sees the new entry point', 'Scope it to a security group'].forEach((s, i) => { const y = P.y + 130 + i * 200, t = 0.4 + i * 1.6, a = outCubic(prog(lt, t, t + 0.5));
+     box(c, P.x + 40, y - 70, P.w - 80, 140, { fill: C.panel2, r: 20, a }); box(c, P.x + 70, y - 30, 60, 60, { fill: 'transparent', stroke: C.green, r: 12, a });
+     tick(c, P.x + 100, y, prog(lt, t + 0.6, t + 1.0), C.green, 0.9); c.save(); c.globalAlpha = a; words(c, s, P.x + 160, y + 12, 99, { size: 34, weight: 700, align: 'left', maxW: 560 }); c.restore(); });
+ }},
+ { head: 'Two admins, two keys.', panel: [60, 480, 840, 740, 36], draw(c, lt, P) {
+   const [cx] = ctr(P);
+   const a1 = outCubic(prog(lt, 0.2, 0.7)), a2 = outCubic(prog(lt, 1.0, 1.5));
+   box(c, P.x + 40, P.y + 60, P.w - 80, 170, { fill: C.panel2, stroke: C.green, r: 20, a: a1 }); label(c, 'Fabric admin', P.x + 80, P.y + 110, { size: 28, color: C.muted, align: 'left', a: a1 });
+   label(c, 'Microsoft Copilot in Power BI and Fabric', P.x + 80, P.y + 170, { size: 30, weight: 700, align: 'left', a: a1 });
+   box(c, P.x + 40, P.y + 280, P.w - 80, 170, { fill: C.panel2, stroke: C.amber, r: 20, a: a2 }); label(c, 'Microsoft 365 admin', P.x + 80, P.y + 330, { size: 28, color: C.muted, align: 'left', a: a2 });
+   label(c, 'Fabric data available in Microsoft Copilot', P.x + 80, P.y + 390, { size: 30, weight: 700, align: 'left', a: a2 });
+   const b = prog(lt, 2.6, 3.1); cross(c, P.x + P.w - 90, P.y + 365, b, C.red, 1.1);
+   label(c, 'Off here means:', cx, P.y + 540, { size: 30, color: C.muted, a: prog(lt, 3.0, 3.5) });
+   label(c, 'no Fabric data in the answers', cx, P.y + 600, { size: 36, weight: 800, color: C.red, a: prog(lt, 3.3, 3.8) });
+ }},
+ { head: '', panel: [60, 600, 840, 700, 40], draw(c, lt, P) {
+   const [cx, cy] = ctr(P); words(c, 'Get your data right,', cx, cy - 130, lt, { size: 62, weight: 800, t0: 0.1, grad: true });
+   words(c, 'get your time back.', cx, cy - 40, lt, { size: 62, weight: 800, t0: 0.6, grad: true });
+ }},
+]});
+</script></body></html>

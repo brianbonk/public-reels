@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Reel 59</title><style>html,body{margin:0;background:#000}canvas{height:100vh;display:block;margin:auto}</style></head>
+<body><canvas id="c"></canvas><script src="engine.js"></script><script src="data.js"></script><script>
+const {C,W,H,CX,SANS,MONO,clamp01,lerp,prog,outCubic,inOut,outExpo,words,rr,chip,box,label,toggle,arrow,tick,cross,code,mix}=K;
+const ctr=P=>[P.x+P.w/2,P.y+P.h/2];
+const D = DATA['59'];
+const ST = [['Dev', C.blue], ['Test', C.amber], ['Prod', C.green]];
+function lake(c, x, y, t, col, a = 1) { box(c, x - 120, y - 45, 240, 90, { fill: col + '22', stroke: col, r: 20, a }); label(c, t, x, y, { size: 28, weight: 700, a, font: MONO }); }
+function curve(c, x0, y0, x1, y1, k, col) { if (k <= 0) return; c.save(); c.strokeStyle = col; c.lineWidth = 5; c.beginPath(); const n = 30; for (let i = 0; i <= n * k; i++) { const u = i / n; const x = lerp(x0, x1, u), y = lerp(y0, y1, u * u * (3 - 2 * u)); i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); c.restore(); }
+function stages(c, P, lt, mode) {   // mode 0: all wired to dev; 1: each to its own
+  const y0 = P.y + 130, y1 = P.y + 560;
+  ST.forEach(([n, col], i) => { const x = P.x + 150 + i * 270; box(c, x - 100, y0 - 45, 200, 90, { fill: col + '22', stroke: col, r: 45 }); label(c, n, x, y0, { size: 32, weight: 800 }); });
+  if (mode === 0) { const lx = P.x + P.w / 2; lake(c, lx, y1, 'LH_dev', C.blue); ST.forEach(([n, col], i) => curve(c, P.x + 150 + i * 270, y0 + 45, lx, y1 - 45, prog(lt, 0.4 + i * 0.3, 1.2 + i * 0.3), C.blue)); }
+  else ST.forEach(([n, col], i) => { const x = P.x + 150 + i * 270, k = inOut(prog(lt, 0.3 + i * 0.7, 1.0 + i * 0.7)); lake(c, x, y1, 'LH_' + n.toLowerCase(), col, k); curve(c, x, y0 + 45, x, y1 - 45, k, col);
+    chip(c, x, (y0 + y1) / 2, 'rule', col, prog(lt, 0.6 + i * 0.7, 1.0 + i * 0.7), { size: 24, pad: 18 }); });
+}
+REEL({ pillar: D.pillar, lines: D.lines, shots: [
+ { head: 'Every stage reads dev?', panel: [60, 480, 840, 740, 36], draw(c, lt, P) { stages(c, P, lt, 0); chip(c, P.x + P.w / 2, P.y + P.h - 70, 'Two text parameters + a rule', C.green, prog(lt, 3.6, 4.1), { size: 30 }); } },
+ { head: 'Here is the catch.', panel: [60, 520, 840, 660, 36], draw(c, lt, P) {
+   const [cx] = ctr(P); label(c, 'Direct Lake on One Lake', cx, P.y + 130, { size: 40, weight: 800, a: prog(lt, 0.1, 0.5) });
+   label(c, 'Deployment pipeline rules', cx, P.y + 230, { size: 30, color: C.muted, a: prog(lt, 0.4, 0.8) });
+   chip(c, cx, P.y + 340, 'Data source rules', C.red, prog(lt, 0.6, 1.0), { size: 34, strike: prog(lt, 1.4, 2.2) });
+   chip(c, cx, P.y + 460, 'Parameter rules', C.green, prog(lt, 2.4, 2.9), { size: 34 });
+ }},
+ { head: 'Use M parameters.', panel: [60, 520, 840, 660, 36], draw(c, lt, P) {
+   const x = P.x + 30, w = P.w - 60; box(c, x, P.y + 40, w, 70, { fill: C.panel2, r: 14 });
+   ['Model', 'DAX query', 'TMDL view'].forEach((t, i) => { const on = i === 2 && lt > 1.6; label(c, t, x + 40 + i * 230, P.y + 76, { size: 28, weight: on ? 800 : 500, color: on ? C.blue : C.muted, align: 'left' }); if (on) box(c, x + 34 + i * 230, P.y + 100, 170 * outCubic(prog(lt, 1.6, 2.0)), 6, { fill: C.blue, stroke: null, r: 3 }); });
+   label(c, 'Web modeling  ›  TMDL view', P.x + P.w / 2, P.y + 260, { size: 34, weight: 700, a: prog(lt, 0.6, 1.1) });
+   chip(c, P.x + P.w / 2, P.y + 380, 'M parameters: preview', C.amber, prog(lt, 1.0, 1.5), { size: 30 });
+   chip(c, P.x + P.w / 2, P.y + 500, 'Type: Text', C.purple, prog(lt, 2.2, 2.7), { size: 30, mono: true });
+ }},
+ { head: 'Two text parameters.', panel: [60, 480, 840, 740, 36], draw(c, lt, P) {
+   code(c, ['expression WorkspaceId =', '  "<workspace-id>"', '  meta [IsParameterQuery = true,', '        Type = "Text"]', '', 'expression LakehouseId =', '  "<lakehouse-id>" meta [...]', '', 'AzureStorage.DataLake(', '  ".../" & WorkspaceId', '  & "/" & LakehouseId, ...)'],
+     P.x + 40, P.y + 80, lt, { size: 28, cps: 52, t0: 0.2, hl: 9, hlK: prog(lt, 4.4, 5.0) });
+ }},
+ { head: 'One rule per stage.', panel: [60, 480, 840, 740, 36], draw(c, lt, P) {
+   stages(c, P, lt, 1);
+   ['Deploy', 'Refresh', 'Check lineage'].forEach((t, i) => { const a = outCubic(prog(lt, 3.4 + i * 0.6, 3.8 + i * 0.6)), x = P.x + 160 + i * 260; tick(c, x - 60, P.y + 680, prog(lt, 3.5 + i * 0.6, 3.9 + i * 0.6), C.green, 0.8); label(c, t, x, P.y + 680, { size: 28, weight: 700, a, align: 'left' }); });
+ }},
+ { head: 'Two warnings.', panel: [60, 520, 840, 660, 36], draw(c, lt, P) {
+   [['Target needs the same', 'tables and columns'], ['Parameters do not', 'grant access']].forEach(([a1, a2], i) => { const y = P.y + 170 + i * 260, a = outCubic(prog(lt, 0.3 + i * 1.6, 0.8 + i * 1.6));
+     box(c, P.x + 40, y - 95, P.w - 80, 190, { fill: C.amber + '18', stroke: C.amber, r: 22, a }); label(c, '!', P.x + 110, y, { size: 70, weight: 800, color: C.amber, a });
+     label(c, a1, P.x + 180, y - 28, { size: 36, weight: 700, align: 'left', a }); label(c, a2, P.x + 180, y + 28, { size: 36, weight: 700, align: 'left', a }); });
+ }},
+ { head: '', panel: [60, 600, 840, 700, 40], draw(c, lt, P) {
+   const [cx, cy] = ctr(P); words(c, "That's the ProBI way.", cx, cy - 120, lt, { size: 64, weight: 800, t0: 0.1, grad: true });
+   words(c, 'See you in the next build.', cx, cy, lt, { size: 46, weight: 600, color: C.muted, t0: 0.9 });
+ }},
+]});
+</script></body></html>

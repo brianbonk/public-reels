@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8"><title>Reel 60</title><style>html,body{margin:0;background:#000}canvas{height:100vh;display:block;margin:auto}</style></head>
-<body><canvas id="c"></canvas><script src="engine.js"></script><script src="data.js"></script><script>
+<body><canvas id="c"></canvas><script src="engine.js"></script><script src="data.js"></script><script src="timing.js"></script><script>
 const {C,W,H,CX,SANS,MONO,clamp01,lerp,prog,outCubic,inOut,outExpo,words,rr,chip,box,label,toggle,arrow,tick,cross,code,mix}=K;
 const ctr=P=>[P.x+P.w/2,P.y+P.h/2];
 const D = DATA['60'];
@@ -9,7 +9,7 @@ function graph(c, ox, oy, a = 1, gw = null) {   // small mapping data flow graph
   c.save(); c.globalAlpha *= a; c.strokeStyle = C.muted; c.lineWidth = 4; [[0, 2], [1, 2], [2, 3], [3, 4]].forEach(([i, j]) => { c.beginPath(); c.moveTo(N[i][0] + 105, N[i][1]); c.lineTo(N[j][0] - 105, N[j][1]); c.stroke(); }); c.restore();
   N.forEach(([x, y, t, col]) => node(c, x, y, t, col, a)); return N;
 }
-REEL({ pillar: D.pillar, lines: D.lines, shots: [
+REEL({ n: D.n, pillar: D.pillar, lines: D.lines, shots: [
  { head: 'No rewrite needed.', panel: [60, 480, 840, 740, 36], draw(c, lt, P) {
    const k = inOut(prog(lt, 1.0, 3.2)), fx = P.x + 190, fy = lerp(P.y + 95, P.y + 445, k);
    box(c, P.x + 30, P.y + 40, P.w - 60, 290, { fill: 'transparent', stroke: C.blue, r: 20 }); label(c, 'Azure Data Factory', P.x + 60, P.y + 76, { size: 26, color: C.blue, align: 'left' });

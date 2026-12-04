@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8"><title>Reel 56</title><style>html,body{margin:0;background:#000}canvas{height:100vh;display:block;margin:auto}</style></head>
-<body><canvas id="c"></canvas><script src="engine.js"></script><script src="data.js"></script><script>
+<body><canvas id="c"></canvas><script src="engine.js"></script><script src="data.js"></script><script src="timing.js"></script><script>
 const {C,W,H,CX,SANS,MONO,clamp01,lerp,prog,outCubic,inOut,outExpo,words,rr,chip,box,label,toggle,arrow,tick,cross,code,mix}=K;
 const ctr=P=>[P.x+P.w/2,P.y+P.h/2];
 const D = DATA['56'];
@@ -12,7 +12,7 @@ function row(c, x, y, w, title, sub, on, a = 1, hi = null) {
   toggle(c, x + w - 90, y, on, a);
 }
 const NEW = 'Users can access Microsoft Copilot available in Power BI and Fabric', OLD = 'Standalone, cross-item Power BI Copilot experience';
-REEL({ pillar: D.pillar, lines: D.lines, shots: [
+REEL({ n: D.n, pillar: D.pillar, lines: D.lines, shots: [
  { head: 'Two switches swapped.', panel: [60, 480, 840, 720, 36], draw(c, lt, P) {
    const s = inOut(prog(lt, 1.0, 2.8)), x = P.x + 30, w = P.w - 60;
    label(c, 'Admin portal  ›  Tenant settings  ›  Copilot', x + 10, P.y + 70, { size: 26, color: C.muted, align: 'left' });
@@ -30,7 +30,7 @@ REEL({ pillar: D.pillar, lines: D.lines, shots: [
    chip(c, cx, P.y + 380, 'Default: Off from 8 Dec 2026', C.red, prog(lt, 1.0, 1.5), { size: 32 });
  }},
  { head: 'Until 15 January.', panel: [60, 480, 840, 740, 36], draw(c, lt, P) {
-   const x0 = P.x + 90, x1 = P.x + P.w - 90, y = P.y + 330, k = inOut(prog(lt, 0.3, 3.0));
+   const x0 = P.x + 150, x1 = P.x + P.w - 150, y = P.y + 330, k = inOut(prog(lt, 0.3, 3.0));
    c.save(); c.strokeStyle = C.line; c.lineWidth = 8; c.lineCap = 'round'; c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
    c.strokeStyle = C.amber; c.beginPath(); c.moveTo(x0, y); c.lineTo(lerp(x0, x1, k), y); c.stroke(); c.restore();
    [[x0, '8 Dec', 'defaults flip', C.green, 0.2], [x1, '15 Jan 2027', 'retired', C.red, 2.8]].forEach(([x, d, s, col, t]) => { const a = outCubic(prog(lt, t, t + 0.5));

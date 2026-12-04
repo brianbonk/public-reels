@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8"><title>Reel 57</title><style>html,body{margin:0;background:#000}canvas{height:100vh;display:block;margin:auto}</style></head>
-<body><canvas id="c"></canvas><script src="engine.js"></script><script src="data.js"></script><script>
+<body><canvas id="c"></canvas><script src="engine.js"></script><script src="data.js"></script><script src="timing.js"></script><script>
 const {C,W,H,CX,SANS,MONO,clamp01,lerp,prog,outCubic,inOut,outExpo,words,rr,chip,box,label,toggle,arrow,tick,cross,code,mix}=K;
 const ctr=P=>[P.x+P.w/2,P.y+P.h/2];
 const D = DATA['57'];
@@ -14,7 +14,7 @@ function door(c, x, y, open, col = C.blue) {   // doorway with a leaf that swing
   const lw = w * (1 - 0.82 * open); c.fillStyle = C.panel2; rr(c, x - w / 2 + 6, y - h / 2 + 6, lw - 12, h - 12, 12); c.fill(); c.strokeStyle = C.line; c.lineWidth = 3; c.stroke();
   if (lw > 60) { c.fillStyle = C.amber; c.beginPath(); c.arc(x - w / 2 + lw - 34, y + 10, 9, 0, 7); c.fill(); } c.restore();
 }
-REEL({ pillar: D.pillar, lines: D.lines, shots: [
+REEL({ n: D.n, pillar: D.pillar, lines: D.lines, shots: [
  { head: 'PostgreSQL, inside Fabric.', panel: [60, 480, 840, 740, 36], draw(c, lt, P) {
    const [cx] = ctr(P); const y = P.y + 330; door(c, cx + 150, y, inOut(prog(lt, 0.3, 1.6)));
    const k = inOut(prog(lt, 1.0, 2.6)); db(c, lerp(P.x + 150, cx + 150, k), y + 40, 1, C.blue, 1 - prog(lt, 2.6, 3.0) * 0.4);

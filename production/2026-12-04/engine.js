@@ -83,11 +83,18 @@ function code(c, lines, x, y, lt, o = {}) {
 // spec = { lines:[...], shots:[{panel:[x,y,w,h,r], head:'kicker', draw(c, lt, P, d)}], wps, end:{signoff} }
 window.REEL = function (spec) {
   const WPS = spec.wps || 2.3, GAP = 0.45, LEAD = 0.25;
-  const durs = spec.lines.map(l => l.split(' ').length / WPS + GAP);
+  const TM = window.TIMING && spec.n != null ? window.TIMING[String(spec.n)] : null;   // real voiceover timings, when present
+  const durs = TM ? TM.durs.slice() : spec.lines.map(l => l.split(' ').length / WPS + GAP);
   const starts = []; let acc = LEAD; durs.forEach(d => { starts.push(acc); acc += d; });
   const TOTAL = acc + 1.6; const TRD = 0.7;
   // captions: chunks of up to 4 words, time proportional to word count
-  const caps = []; spec.lines.forEach((l, i) => { if (i === spec.lines.length - 1 && !spec.capLast) return; const w = l.split(' '); const per = (durs[i] - GAP) / w.length; let k = 0;
+  const caps = []; spec.lines.forEach((l, i) => { if (i === spec.lines.length - 1 && !spec.capLast) return;
+    if (TM) { const ws = TM.words[i]; let k = 0;   // chunks of up to 4 spoken words, timed from the word timings
+      while (k < ws.length) { let n = Math.min(4, ws.length - k); if (ws.length - k - n === 1) n = Math.min(n + 1, 5);
+        const end = k + n < ws.length ? ws[k + n][1] : ws[k + n - 1][2];
+        caps.push({ text: ws.slice(k, k + n).map(x => x[0]).join(' '), t0: starts[i] + ws[k][1], t1: starts[i] + end }); k += n; }
+      return; }
+    const w = l.split(' '); const per = (durs[i] - GAP) / w.length; let k = 0;
     while (k < w.length) { let n = Math.min(4, w.length - k); if (w.length - k - n === 1) n = Math.min(n + 1, 5);
       caps.push({ text: w.slice(k, k + n).join(' '), t0: starts[i] + k * per, t1: starts[i] + (k + n) * per }); k += n; } });
   window.EVENTS = starts.map((t, i) => ({ name: 'shot' + (i + 1), t }));

@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8"><title>Reel 58</title><style>html,body{margin:0;background:#000}canvas{height:100vh;display:block;margin:auto}</style></head>
-<body><canvas id="c"></canvas><script src="engine.js"></script><script src="data.js"></script><script>
+<body><canvas id="c"></canvas><script src="engine.js"></script><script src="data.js"></script><script src="timing.js"></script><script>
 const {C,W,H,CX,SANS,MONO,clamp01,lerp,prog,outCubic,inOut,outExpo,words,rr,chip,box,label,toggle,arrow,tick,cross,code,mix}=K;
 const ctr=P=>[P.x+P.w/2,P.y+P.h/2];
 const D = DATA['58'];
@@ -8,7 +8,7 @@ function clock(c, x, y, r, extra, a = 1) { c.save(); c.globalAlpha *= a; c.lineW
   c.strokeStyle = C.blue; c.beginPath(); c.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * 0.75); c.stroke();
   if (extra > 0) { c.strokeStyle = C.green; c.lineWidth = 22; c.beginPath(); c.arc(x, y, r + 26, -Math.PI / 2 + Math.PI * 2 * 0.75, -Math.PI / 2 + Math.PI * 2 * (0.75 + 0.25 * extra)); c.stroke(); }
   c.strokeStyle = C.text; c.lineWidth = 8; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - r * 0.6); c.moveTo(x, y); c.lineTo(x + r * 0.45, y + r * 0.2); c.stroke(); c.restore(); }
-REEL({ pillar: D.pillar, lines: D.lines, shots: [
+REEL({ n: D.n, pillar: D.pillar, lines: D.lines, shots: [
  { head: 'Who read the study guide?', panel: [60, 480, 840, 740, 36], draw(c, lt, P) {
    for (let i = 0; i < 8; i++) { const x = P.x + 150 + (i % 4) * 180, y = P.y + 260 + Math.floor(i / 4) * 260, a = outCubic(prog(lt, 0.1 + i * 0.08, 0.5 + i * 0.08)); const nod = Math.sin(Math.max(0, lt - 1.5) * 6 + i) * 6 * prog(lt, 1.5, 1.8);
      person(c, x, y + nod, C.blue, a, 1); }

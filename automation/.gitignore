@@ -1,0 +1,5 @@
+*.wav
+*.silent.mp4
+.stills/
+content/**/voice.json
+__pycache__/

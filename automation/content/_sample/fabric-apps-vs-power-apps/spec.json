@@ -1,0 +1,107 @@
+{
+  "id": "_sample/fabric-apps-vs-power-apps",
+  "date": "2026-12-30",
+  "slot": "save",
+  "format": "carousel",
+  "idea_id": "I014",
+  "category": "fabric-apps",
+  "series": "",
+  "series_label": "FABRIC APPS",
+  "hook_id": "H09",
+  "hook_type": "comparison",
+  "structure": "countdown",
+  "cta_type": "keyword_dm",
+  "carousel": {
+    "template": "comparison",
+    "slides": [
+      {
+        "kind": "cover",
+        "title": "Fabric Apps *vs* Power Apps"
+      },
+      {
+        "kind": "item",
+        "title": "Both build apps. Only one starts from your *semantic model*."
+      },
+      {
+        "kind": "compare",
+        "title": "Data",
+        "left": {
+          "title": "Power Apps",
+          "body": "Dataverse and connectors"
+        },
+        "right": {
+          "title": "Fabric Apps",
+          "body": "Semantic models, lakehouses and warehouses"
+        }
+      },
+      {
+        "kind": "compare",
+        "title": "Who builds",
+        "left": {
+          "title": "Power Apps",
+          "body": "Low-code makers"
+        },
+        "right": {
+          "title": "Fabric Apps",
+          "body": "Code-first with the Rayfin SDK; Copilot can draft the start"
+        }
+      },
+      {
+        "kind": "compare",
+        "title": "Security",
+        "left": {
+          "title": "Power Apps",
+          "body": "Needs its own setup"
+        },
+        "right": {
+          "title": "Fabric Apps",
+          "body": "Reuses your model's access rules per user"
+        }
+      },
+      {
+        "kind": "compare",
+        "title": "Cost on Power BI Pro",
+        "left": {
+          "title": "Power Apps",
+          "body": "Its own licences"
+        },
+        "right": {
+          "title": "Fabric Apps",
+          "body": "Included, up to 1 GB per app"
+        }
+      },
+      {
+        "kind": "summary",
+        "title": "The verdict",
+        "items": [
+          "Data already in Power BI or Fabric: *Fabric App*",
+          "Business process with many forms: *Power Apps*"
+        ]
+      },
+      {
+        "kind": "cta",
+        "title": "Save this for the next *“can we build an app?”* meeting.",
+        "body": "Comment APPS for my 5 starter app ideas."
+      }
+    ]
+  },
+  "caption": "Fabric Apps vs Power Apps: which one should a Power BI team pick?\nBoth build apps. Fabric Apps start from the semantic model you already have, reuse its security per user, and are included on Power BI Pro up to 1 GB per app.\nWhich one does your team use today?\nComment APPS and I'll send you 5 starter app ideas.",
+  "hashtags": [
+    "#PowerBI",
+    "#MicrosoftFabric",
+    "#FabricApps"
+  ],
+  "facts": [
+    {
+      "claim": "Fabric Apps GA, included for Pro and PPU up to 1 GB per app",
+      "source": "https://azure.microsoft.com/en-us/blog/fabcon-and-sqlcon-2026-in-barcelona-building-the-data-foundation-for-microsoft-copilot-and-agents/"
+    }
+  ],
+  "trial_reel": false,
+  "due_at": "2026-12-30T08:00:00+01:00",
+  "tags": [
+    "cat-fabric-apps",
+    "fmt-carousel",
+    "hook-comparison"
+  ]
+}

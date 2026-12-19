@@ -1,0 +1,347 @@
+[
+ {
+  "text": "Stop",
+  "start": 0,
+  "end": 0.29
+ },
+ {
+  "text": "using",
+  "start": 0.36,
+  "end": 0.546
+ },
+ {
+  "text": "auto",
+  "start": 0.58,
+  "end": 0.743
+ },
+ {
+  "text": "date",
+  "start": 0.801,
+  "end": 0.964
+ },
+ {
+  "text": "time",
+  "start": 0.987,
+  "end": 1.254
+ },
+ {
+  "text": "in",
+  "start": 1.312,
+  "end": 1.451
+ },
+ {
+  "text": "Power",
+  "start": 1.521,
+  "end": 1.753
+ },
+ {
+  "text": "BI.",
+  "start": 1.8,
+  "end": 2.229
+ },
+ {
+  "text": "It",
+  "start": 2.473,
+  "end": 2.612
+ },
+ {
+  "text": "adds",
+  "start": 2.659,
+  "end": 2.856
+ },
+ {
+  "text": "a",
+  "start": 2.891,
+  "end": 2.914
+ },
+ {
+  "text": "hidden",
+  "start": 2.984,
+  "end": 3.239
+ },
+ {
+  "text": "date",
+  "start": 3.286,
+  "end": 3.495
+ },
+ {
+  "text": "table",
+  "start": 3.518,
+  "end": 3.808
+ },
+ {
+  "text": "for",
+  "start": 3.843,
+  "end": 3.947
+ },
+ {
+  "text": "every",
+  "start": 4.005,
+  "end": 4.203
+ },
+ {
+  "text": "date",
+  "start": 4.249,
+  "end": 4.423
+ },
+ {
+  "text": "column.",
+  "start": 4.447,
+  "end": 4.807
+ },
+ {
+  "text": "Go",
+  "start": 4.981,
+  "end": 5.12
+ },
+ {
+  "text": "to",
+  "start": 5.178,
+  "end": 5.236
+ },
+ {
+  "text": "Options,",
+  "start": 5.294,
+  "end": 5.735
+ },
+ {
+  "text": "Current",
+  "start": 5.793,
+  "end": 6.072
+ },
+ {
+  "text": "file,",
+  "start": 6.118,
+  "end": 6.432
+ },
+ {
+  "text": "Data",
+  "start": 6.49,
+  "end": 6.757
+ },
+ {
+  "text": "load,",
+  "start": 6.815,
+  "end": 7.036
+ },
+ {
+  "text": "and",
+  "start": 7.059,
+  "end": 7.14
+ },
+ {
+  "text": "switch",
+  "start": 7.198,
+  "end": 7.43
+ },
+ {
+  "text": "off",
+  "start": 7.465,
+  "end": 7.558
+ },
+ {
+  "text": "auto",
+  "start": 7.628,
+  "end": 7.837
+ },
+ {
+  "text": "date",
+  "start": 7.895,
+  "end": 8.057
+ },
+ {
+  "text": "time.",
+  "start": 8.081,
+  "end": 8.417
+ },
+ {
+  "text": "Then",
+  "start": 8.661,
+  "end": 8.858
+ },
+ {
+  "text": "create",
+  "start": 8.916,
+  "end": 9.172
+ },
+ {
+  "text": "one",
+  "start": 9.218,
+  "end": 9.381
+ },
+ {
+  "text": "proper",
+  "start": 9.427,
+  "end": 9.671
+ },
+ {
+  "text": "date",
+  "start": 9.718,
+  "end": 9.892
+ },
+ {
+  "text": "table",
+  "start": 9.915,
+  "end": 10.194
+ },
+ {
+  "text": "and",
+  "start": 10.228,
+  "end": 10.321
+ },
+ {
+  "text": "mark",
+  "start": 10.391,
+  "end": 10.6
+ },
+ {
+  "text": "it",
+  "start": 10.658,
+  "end": 10.728
+ },
+ {
+  "text": "as",
+  "start": 10.774,
+  "end": 10.855
+ },
+ {
+  "text": "a",
+  "start": 10.913,
+  "end": 10.937
+ },
+ {
+  "text": "date",
+  "start": 10.983,
+  "end": 11.192
+ },
+ {
+  "text": "table.",
+  "start": 11.215,
+  "end": 11.61
+ },
+ {
+  "text": "Relate",
+  "start": 11.819,
+  "end": 12.132
+ },
+ {
+  "text": "it",
+  "start": 12.156,
+  "end": 12.214
+ },
+ {
+  "text": "to",
+  "start": 12.237,
+  "end": 12.283
+ },
+ {
+  "text": "your",
+  "start": 12.33,
+  "end": 12.446
+ },
+ {
+  "text": "fact",
+  "start": 12.492,
+  "end": 12.701
+ },
+ {
+  "text": "tables.",
+  "start": 12.725,
+  "end": 13.177
+ },
+ {
+  "text": "Same",
+  "start": 13.293,
+  "end": 13.537
+ },
+ {
+  "text": "report.",
+  "start": 13.572,
+  "end": 14.002
+ },
+ {
+  "text": "Smaller",
+  "start": 14.153,
+  "end": 14.559
+ },
+ {
+  "text": "model.",
+  "start": 14.582,
+  "end": 14.954
+ },
+ {
+  "text": "Time",
+  "start": 15.163,
+  "end": 15.476
+ },
+ {
+  "text": "intelligence",
+  "start": 15.511,
+  "end": 15.975
+ },
+ {
+  "text": "that",
+  "start": 15.999,
+  "end": 16.126
+ },
+ {
+  "text": "actually",
+  "start": 16.173,
+  "end": 16.509
+ },
+ {
+  "text": "works.",
+  "start": 16.556,
+  "end": 17.032
+ },
+ {
+  "text": "Send",
+  "start": 17.206,
+  "end": 17.438
+ },
+ {
+  "text": "this",
+  "start": 17.473,
+  "end": 17.612
+ },
+ {
+  "text": "to",
+  "start": 17.659,
+  "end": 17.717
+ },
+ {
+  "text": "whoever",
+  "start": 17.775,
+  "end": 18.054
+ },
+ {
+  "text": "built",
+  "start": 18.1,
+  "end": 18.274
+ },
+ {
+  "text": "your",
+  "start": 18.309,
+  "end": 18.413
+ },
+ {
+  "text": "first",
+  "start": 18.46,
+  "end": 18.657
+ },
+ {
+  "text": "Power",
+  "start": 18.704,
+  "end": 18.901
+ },
+ {
+  "text": "BI",
+  "start": 18.936,
+  "end": 19.249
+ },
+ {
+  "text": "report.",
+  "start": 19.342,
+  "end": 19.969
+ }
+]

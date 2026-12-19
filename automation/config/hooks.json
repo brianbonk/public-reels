@@ -1,0 +1,256 @@
+{
+  "rules": [
+    "Under 12 words",
+    "One idea",
+    "Name the audience or the tool in the first 5 words",
+    "Hook is said AND shown as on-screen text in frame 1",
+    "Something moves in the first second (zoom, cut or text appearing)"
+  ],
+  "hooks": [
+    {
+      "id": "H01",
+      "hook": "Stop using auto date/time in Power BI.",
+      "types": [
+        "warning"
+      ],
+      "why": "A direct order triggers “am I doing that?”"
+    },
+    {
+      "id": "H02",
+      "hook": "Your Power BI report is slow because of one setting.",
+      "types": [
+        "warning"
+      ],
+      "why": "Names a pain and promises a single cause"
+    },
+    {
+      "id": "H03",
+      "hook": "If your report has a pie chart, watch this.",
+      "types": [
+        "warning"
+      ],
+      "why": "Self-selects the viewer; feels personal"
+    },
+    {
+      "id": "H04",
+      "hook": "Every R and Python visual in your reports is about to stop working.",
+      "types": [
+        "warning",
+        "news"
+      ],
+      "why": "Loss aversion; urgent to forward"
+    },
+    {
+      "id": "H05",
+      "hook": "Power BI Pro users just got a free upgrade nobody is talking about.",
+      "types": [
+        "secret"
+      ],
+      "why": "Free plus hidden equals curiosity"
+    },
+    {
+      "id": "H06",
+      "hook": "There's a button in Power BI Desktop that saves me an hour a week.",
+      "types": [
+        "secret"
+      ],
+      "why": "Concrete payoff, unknown feature"
+    },
+    {
+      "id": "H07",
+      "hook": "Microsoft just turned Power BI into an app builder.",
+      "types": [
+        "news"
+      ],
+      "why": "Big shift, framed simply"
+    },
+    {
+      "id": "H08",
+      "hook": "VLOOKUP vs relationships. Same job, one is 10 times calmer.",
+      "types": [
+        "comparison"
+      ],
+      "why": "Bridges the huge Excel audience"
+    },
+    {
+      "id": "H09",
+      "hook": "Power Apps or Fabric Apps? Here's the 10 second answer.",
+      "types": [
+        "comparison"
+      ],
+      "why": "Resolves a confusing choice fast"
+    },
+    {
+      "id": "H10",
+      "hook": "Import, DirectQuery or Direct Lake: pick wrong and you pay for it.",
+      "types": [
+        "comparison",
+        "warning"
+      ],
+      "why": "Stakes plus a decision people face"
+    },
+    {
+      "id": "H11",
+      "hook": "3 DAX functions do 80% of my work.",
+      "types": [
+        "number"
+      ],
+      "why": "Small number, big promise, easy to save"
+    },
+    {
+      "id": "H12",
+      "hook": "5 mistakes that make every report slow.",
+      "types": [
+        "number"
+      ],
+      "why": "Checklist promise; people count their own"
+    },
+    {
+      "id": "H13",
+      "hook": "7 things a senior Power BI developer never does.",
+      "types": [
+        "number",
+        "status"
+      ],
+      "why": "Aspiration plus self-check"
+    },
+    {
+      "id": "H14",
+      "hook": "POV: the CEO opens your dashboard on a phone.",
+      "types": [
+        "pov"
+      ],
+      "why": "Instant recognition, a little pain"
+    },
+    {
+      "id": "H15",
+      "hook": "Things BI people hear every Monday.",
+      "types": [
+        "relatable"
+      ],
+      "why": "“This is so us”, made to be sent"
+    },
+    {
+      "id": "H16",
+      "hook": "'Can you just export it to Excel?'",
+      "types": [
+        "relatable quote"
+      ],
+      "why": "Everyone in BI has heard it"
+    },
+    {
+      "id": "H17",
+      "hook": "This dashboard has 47 visuals. Let's fix it.",
+      "types": [
+        "before and after"
+      ],
+      "why": "Visible mess promises a satisfying result"
+    },
+    {
+      "id": "H18",
+      "hook": "From Excel tracker to working app in 60 seconds.",
+      "types": [
+        "before and after"
+      ],
+      "why": "Transformation plus a speed promise"
+    },
+    {
+      "id": "H19",
+      "hook": "Why don't your numbers match Excel?",
+      "types": [
+        "question"
+      ],
+      "why": "A painful question they have asked themselves"
+    },
+    {
+      "id": "H20",
+      "hook": "Do you actually need Fabric? Probably not yet.",
+      "types": [
+        "contrarian"
+      ],
+      "why": "Goes against the hype; feels honest"
+    },
+    {
+      "id": "H21",
+      "hook": "Copilot in Power BI: ship it or skip it?",
+      "types": [
+        "verdict"
+      ],
+      "why": "Promises an opinion, not a feature list"
+    },
+    {
+      "id": "H22",
+      "hook": "The interview question most Power BI candidates fail.",
+      "types": [
+        "career"
+      ],
+      "why": "Fear plus aspiration"
+    },
+    {
+      "id": "H23",
+      "hook": "Your Microsoft certification renewal is free and open book.",
+      "types": [
+        "secret",
+        "career"
+      ],
+      "why": "Good news people did not know"
+    },
+    {
+      "id": "H24",
+      "hook": "Nobody tells you this about row-level security.",
+      "types": [
+        "secret"
+      ],
+      "why": "Insider knowledge framing"
+    },
+    {
+      "id": "H25",
+      "hook": "I fixed a 2 minute report load with one change.",
+      "types": [
+        "result first"
+      ],
+      "why": "Proof before explanation"
+    },
+    {
+      "id": "H26",
+      "hook": "Writeback in Power BI. Finally.",
+      "types": [
+        "news",
+        "relief"
+      ],
+      "why": "A long-wanted wish granted"
+    },
+    {
+      "id": "H27",
+      "hook": "Delete these Excel formulas once you learn Power Query.",
+      "types": [
+        "bold claim"
+      ],
+      "why": "Provokes a reaction, invites comments"
+    },
+    {
+      "id": "H28",
+      "hook": "Bidirectional filters are breaking your model.",
+      "types": [
+        "warning"
+      ],
+      "why": "Specific, technical, slightly scary"
+    },
+    {
+      "id": "H29",
+      "hook": "If you remember one DAX rule, make it this.",
+      "types": [
+        "single rule"
+      ],
+      "why": "Low effort, high value; easy to save"
+    },
+    {
+      "id": "H30",
+      "hook": "Your BI team is not a help desk.",
+      "types": [
+        "opinion"
+      ],
+      "why": "Strong stance people forward to managers"
+    }
+  ]
+}

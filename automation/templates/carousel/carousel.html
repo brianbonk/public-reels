@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Carousel slide</title>
+<!-- 1080x1350 carousel slide for brianboenk. ?post=<post folder relative to this page>&slide=<1-based index>
+     Slide kinds: cover, hook (slide 2, a second hook), item, summary, compare, verdict, cta, image (single light post). -->
+<style>
+  @font-face { font-family: Head; src: url("../fonts/Poppins-SemiBold.ttf"); }
+  @font-face { font-family: Body; src: url("../fonts/Poppins-Medium.ttf"); }
+  :root { --bg:#0E1116; --surface:#1A1F27; --text:#F5F7FA; --muted:#9AA4B2; --accent:#F2C811; --good:#3DDC97; --bad:#FF5A5F; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1350px; background: var(--bg); color: var(--text); font-family: Body, Inter, sans-serif; overflow: hidden; }
+  .slide { position: relative; width: 1080px; height: 1350px; padding: 120px 100px; display: flex; flex-direction: column; justify-content: center;
+    background-image: linear-gradient(rgba(255,255,255,.04) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.04) 2px, transparent 2px); background-size: 90px 90px; }
+  .slide::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 60%, rgba(242,200,17,.10), transparent 60%); pointer-events: none; }
+  .tag { position: absolute; top: 80px; left: 100px; font: 32px Head; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; }
+  .count { position: absolute; top: 80px; right: 100px; font: 30px Body; color: var(--muted); }
+  .brand { position: absolute; bottom: 70px; left: 100px; font: 28px Head; color: var(--muted); }
+  .swipe { position: absolute; bottom: 70px; right: 100px; font: 28px Head; color: var(--accent); }
+  h1 { font: 104px/1.08 Head; letter-spacing: -0.03em; }
+  h2 { font: 72px/1.12 Head; letter-spacing: -0.02em; margin-bottom: 40px; }
+  p { font: 44px/1.4 Body; color: #D6DCE4; }
+  em { font-style: normal; color: var(--accent); }
+  .num { width: 120px; height: 120px; border-radius: 60px; background: var(--accent); color: var(--bg); font: 64px Head; display: flex; align-items: center; justify-content: center; margin-bottom: 50px; }
+  pre { margin-top: 44px; background: #0A0D12; border: 3px solid rgba(242,200,17,.5); border-radius: 28px; padding: 40px 44px; font: 38px/1.5 "JetBrains Mono", "DejaVu Sans Mono", monospace; color: var(--text); white-space: pre-wrap; }
+  ul { list-style: none; padding: 0; } li { font: 46px/1.35 Body; padding: 22px 0 22px 70px; position: relative; border-bottom: 2px solid rgba(255,255,255,.06); }
+  li::before { content: "✓"; position: absolute; left: 0; color: var(--good); font: 50px Head; }
+  .cols { display: flex; gap: 40px; } .col { flex: 1; background: var(--surface); border-radius: 36px; padding: 50px 44px; } .col h3 { font: 52px Head; margin-bottom: 26px; }
+  .col.bad h3 { color: var(--bad); } .col.good h3 { color: var(--good); } .col p { font-size: 38px; }
+  .stamp { align-self: center; border: 14px solid var(--good); color: var(--good); border-radius: 30px; padding: 10px 60px; font: 180px Head; transform: rotate(-7deg); margin: 30px 0 60px; }
+  .stamp.skip { border-color: var(--bad); color: var(--bad); }
+  .cover h1 { font-size: 128px; } .cover .badge { display: inline-block; align-self: flex-start; background: var(--bad); color: #fff; font: 40px Head; padding: 12px 30px; border-radius: 14px; margin-bottom: 50px; }
+  .cta h2 { color: var(--accent); }
+</style></head><body><div id="s" class="slide"></div>
+<script>
+const q = new URLSearchParams(location.search), POST = q.get('post') || '.', N = parseInt(q.get('slide') || '1');
+const esc = s => (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*(.+?)\*/g, '<em>$1</em>');
+window.ready = (async () => {
+  const spec = await (await fetch(`${POST}/spec.json`)).json();
+  const brand = await (await fetch('../../config/brand.json')).json().catch(() => null);
+  const slides = spec.carousel?.slides || [{ kind: 'image', ...spec.image }], s = slides[N - 1], el = document.getElementById('s');
+  el.classList.add(s.kind || 'item');
+  let h = '';
+  if (spec.series_label && s.kind !== 'image') h += `<div class="tag">${esc(spec.series_label)}</div>`;
+  if (slides.length > 1) h += `<div class="count">${N}/${slides.length}</div>`;
+  if (s.kind === 'cover') h += `${s.badge ? `<span class="badge">${esc(s.badge)}</span>` : ''}<h1>${esc(s.title)}</h1>${s.body ? `<p style="margin-top:40px">${esc(s.body)}</p>` : ''}`;
+  else if (s.kind === 'item') h += `${s.number ? `<div class="num">${s.number}</div>` : ''}<h2>${esc(s.title)}</h2>${s.body ? `<p>${esc(s.body)}</p>` : ''}${s.code ? `<pre>${esc(s.code)}</pre>` : ''}`;
+  else if (s.kind === 'summary') h += `<h2>${esc(s.title)}</h2><ul>${(s.items || []).map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
+  else if (s.kind === 'compare') h += `<h2>${esc(s.title)}</h2><div class="cols"><div class="col bad"><h3>${esc(s.left.title)}</h3><p>${esc(s.left.body)}</p></div><div class="col good"><h3>${esc(s.right.title)}</h3><p>${esc(s.right.body)}</p></div></div>`;
+  else if (s.kind === 'verdict') h += `<div class="stamp ${s.verdict === 'skip' ? 'skip' : ''}">${s.verdict === 'skip' ? 'SKIP' : 'SHIP'}</div><h2>${esc(s.title)}</h2>${s.body ? `<p>${esc(s.body)}</p>` : ''}`;
+  else h += `<h2>${esc(s.title)}</h2>${s.body ? `<p>${esc(s.body)}</p>` : ''}${s.code ? `<pre>${esc(s.code)}</pre>` : ''}`;
+  h += `<div class="brand">${esc(brand?.page?.brand_name || '')} · @${esc(brand?.page?.instagram_handle || '')}</div>`;
+  if (N < slides.length) h += `<div class="swipe">Swipe →</div>`;
+  el.innerHTML = h;
+  await document.fonts.ready; return true;
+})();
+</script></body></html>

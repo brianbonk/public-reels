@@ -1,0 +1,128 @@
+{
+  "id": "_sample/auto-date-time",
+  "date": "2026-12-28",
+  "slot": "share",
+  "format": "reel",
+  "idea_id": "I031",
+  "category": "mistakes-myths",
+  "series": "one-dax-line",
+  "series_label": "MISTAKES AND MYTHS",
+  "hook_id": "H01",
+  "hook_type": "warning",
+  "structure": "pas",
+  "cta_type": "share",
+  "reel": {
+    "beats": [
+      {
+        "kind": "hook",
+        "screen": "Stop using auto date/time in Power BI.",
+        "vo": "Stop using auto date time in Power BI.",
+        "highlight": [
+          "auto",
+          "date/time"
+        ],
+        "visual": {
+          "type": "title"
+        }
+      },
+      {
+        "kind": "stakes",
+        "screen": "Hidden tables make your model bigger",
+        "vo": "It adds a hidden date table for every date column.",
+        "visual": {
+          "type": "bars",
+          "label": "Model size",
+          "before": {
+            "label": "Auto date/time on",
+            "value": 100,
+            "display": "Bigger"
+          },
+          "after": {
+            "label": "One date table",
+            "value": 55,
+            "display": "Smaller"
+          }
+        }
+      },
+      {
+        "kind": "step",
+        "screen": "Switch it off",
+        "vo": "Go to Options, Current file, Data load, and switch off auto date time.",
+        "visual": {
+          "type": "toggle",
+          "path": "Options > Current file > Data load",
+          "label": "Auto date/time",
+          "from": true
+        }
+      },
+      {
+        "kind": "step",
+        "screen": "Build one date table",
+        "vo": "Then create one proper date table and mark it as a date table.",
+        "visual": {
+          "type": "code",
+          "code": "Date =\nCALENDARAUTO()",
+          "caption": "Table tools > Mark as date table"
+        }
+      },
+      {
+        "kind": "step",
+        "screen": "Relate it to your facts",
+        "vo": "Relate it to your fact tables.",
+        "visual": {
+          "type": "steps",
+          "items": [
+            "Date[Date] to Sales[OrderDate]",
+            "Use Date in every visual",
+            "Time intelligence just works"
+          ]
+        }
+      },
+      {
+        "kind": "proof",
+        "screen": "Same report. Smaller model.",
+        "vo": "Same report. Smaller model. Time intelligence that actually works.",
+        "visual": {
+          "type": "checklist",
+          "items": [
+            "Smaller model",
+            "Faster refresh",
+            "YTD that works"
+          ]
+        }
+      },
+      {
+        "kind": "send",
+        "screen": "Send this to whoever built your first report",
+        "vo": "Send this to whoever built your first Power BI report.",
+        "visual": {
+          "type": "callout",
+          "icon": "→",
+          "tone": "info",
+          "label": "Share it with your team"
+        }
+      }
+    ],
+    "end_screen": "Follow for one Power BI fix a day."
+  },
+  "cover_text": "Stop using auto date/time",
+  "caption": "Power BI date table: stop using auto date/time\nIt adds a hidden date table for every date column, so your model gets bigger and slower.\nSwitch it off under Options > Current file > Data load, then build one date table and mark it.\nAuto date/time on or off in your models?\nSend this to whoever built your first Power BI report.",
+  "hashtags": [
+    "#PowerBI",
+    "#DAX",
+    "#DataAnalytics"
+  ],
+  "facts": [
+    {
+      "claim": "Auto date/time creates a hidden date table per date column",
+      "source": "https://learn.microsoft.com/power-bi/transform-model/desktop-auto-date-time"
+    }
+  ],
+  "trial_reel": false,
+  "due_at": "2026-12-28T13:00:00+01:00",
+  "tags": [
+    "cat-mistakes-myths",
+    "fmt-reel",
+    "hook-warning"
+  ]
+}

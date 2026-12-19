@@ -1,0 +1,41 @@
+{
+  "_source": "Content framework: 3 posts a day; performance system; Brian's ok to replace the Buffer schedule (19 Dec 2026).",
+  "buffer": {
+    "organization_id": "6b0d174ff219aa7300caec25",
+    "channel_id": "6b0d1d858541f09ecbf1f461",
+    "timezone": "Europe/Copenhagen",
+    "scheduling_type": "automatic",
+    "media_base_url": "https://raw.githubusercontent.com/brianbonk/public-reels/master/automation/content/"
+  },
+  "slots": [
+    {"id": "save", "time": "08:00", "format": "carousel", "goal": "saves and time spent",
+     "categories": ["quick-wins-dax", "career-cert", "fabric-apps", "report-rehab", "excel-vs-powerbi"]},
+    {"id": "share", "time": "13:00", "format": "reel", "goal": "shares, watch time, non-follower reach",
+     "categories": ["news-ship-or-skip", "mistakes-myths", "fabric-apps", "excel-vs-powerbi", "quick-wins-dax", "report-rehab", "real-world-cases"]},
+    {"id": "talk", "time": "18:30", "format": "light", "goal": "comments and community; trial reels",
+     "categories": ["relatable", "fabric-apps", "mistakes-myths", "real-world-cases"]}
+  ],
+  "ramp": {
+    "_note": "Week 1 = launch_week_monday. Weeks are Monday to Sunday.",
+    "launch_week_monday": "2026-12-28",
+    "weeks": [
+      {"from_week": 1, "to_week": 2, "slots": ["share"]},
+      {"from_week": 3, "to_week": 4, "slots": ["save", "share"]},
+      {"from_week": 5, "to_week": null, "slots": ["save", "share", "talk"]}
+    ]
+  },
+  "min_hours_between_posts": 4,
+  "weekly_balance": {
+    "keyword_dm_posts": 1,
+    "excel_bridge_posts_min": 2,
+    "weft_or_probi_max_share": 0.2,
+    "fabric_apps_share_first_8_weeks": 0.2,
+    "fabric_apps_share_after": 0.15
+  },
+  "trial_reels_per_week_from_week": {"week": 3, "count": 2, "graduation": "automatic"},
+  "runs": {
+    "weekly_production": "Thursday 07:00 Europe/Copenhagen: review last week, plan, write, voice, render, QA, queue next Monday-Sunday",
+    "daily_news_check": "Weekdays 06:30 Europe/Copenhagen: if Microsoft shipped a major Power BI or Fabric change, swap a Breaking Change or Ship or Skip reel into the next free 13:00 slot"
+  },
+  "legacy_queue_policy": "On the first run, keep at most 1 Weft post in 5 of the scheduled brianboenk posts from launch week on. Move the rest to Buffer drafts (never delete). Keep any ProBI news reel that fits a 13:00 slot."
+}

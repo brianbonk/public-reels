@@ -1,0 +1,79 @@
+{
+  "_source": "Launch plan, niche research and content framework docs (19 Dec 2026). Change values here, not in code.",
+  "page": {
+    "instagram_handle": "brianboenk",
+    "brand_name": "The Data Minute",
+    "brand_name_status": "working name, not confirmed by Brian",
+    "display_name": "The Data Minute | Power BI and Fabric tips",
+    "promise": "Better Power BI in 60 seconds. What changed, what to fix, what to skip.",
+    "bio": [
+      "Power BI, Fabric and Fabric Apps, minus the noise",
+      "One fix a day in 60 seconds",
+      "Free cheat sheet below"
+    ],
+    "language": "English (en-US spelling of product names, plain words)",
+    "audience": "Alex, 26-38, stretched Power BI analyst in finance, sales ops or a BI team at a 200-5,000 person company; Europe, North America, India. Learned Excel first, hears Fabric in every meeting.",
+    "secondary_audience": "BI leads and data managers (buyers of ProBI consulting and Weft)"
+  },
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "LKvDUeyxvBmMh52B6NJm",
+    "voice_name": "Brian Bønk (cloned)",
+    "model_id": "eleven_multilingual_v2",
+    "generations_count": 1,
+    "words_per_second": 3.0,
+    "tone": "calm, practical, direct, slightly opinionated. Every reel ends with a verdict or a next step, never 'follow for more'.",
+    "pronunciation": {
+      "OneLake": "One Lake",
+      "PL-300": "P L three hundred",
+      "DP-600": "D P six hundred",
+      "DP-700": "D P seven hundred",
+      "auto date/time": "auto date time",
+      "TMDL": "T M D L",
+      "F64": "F sixty four",
+      "F2": "F two",
+      "getweft.dk": "get weft dot D K"
+    },
+    "ai_label": true,
+    "_wps_note": "Measured on Brian's cloned voice, Dec 2026: 76 words in 24.3 s"
+  },
+  "look": {
+    "background": "#0E1116",
+    "surface": "#1A1F27",
+    "text": "#F5F7FA",
+    "muted": "#9AA4B2",
+    "accent": "#F2C811",
+    "good": "#3DDC97",
+    "bad": "#FF5A5F",
+    "font_head": "Poppins SemiBold",
+    "font_body": "Inter",
+    "font_code": "JetBrains Mono",
+    "reel_size": [
+      1080,
+      1920
+    ],
+    "carousel_size": [
+      1080,
+      1350
+    ],
+    "safe_zone_note": "Reels: keep text between y=250 and y=1500 (IG UI covers top and bottom). Grid crops covers to the centre 1080x1080 (carousel) or 1080x1440 (reel).",
+    "rules": [
+      "One accent colour on a dark background",
+      "Series name and episode number in the top corner of every cover",
+      "No stock footage, no other creators' clips or screenshots",
+      "Captions burned in, readable with the sound off"
+    ]
+  },
+  "never": [
+    "Repost or copy other creators' scripts, visuals or audio",
+    "Use Fabric or Power BI as the brand name or in the logo (Microsoft trademarks)",
+    "Invent numbers, quotes, reviews or features. Every product claim must be checked against Microsoft's own docs or blog",
+    "Pitch Weft or ProBI in more than 1 post in 5",
+    "End with 'follow for more' on its own, ask for likes, or stack several CTAs",
+    "Clickbait without a payoff"
+  ],
+  "disclosure": {
+    "own_products": "Say 'my company' or 'I built this' when Weft or ProBI is shown",
+    "paid": "Paid partnership label plus 'Reklame' at the start of caption and on screen (Danish Consumer Ombudsman)"
+  }
+}

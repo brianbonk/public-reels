@@ -1,0 +1,42 @@
+{
+  "_source": "Niche research (8 categories + Fabric Apps) and launch plan section 6.",
+  "categories": [
+    {"id": "quick-wins-dax", "name": "Quick wins and DAX", "share": 0.18, "job": "follows and saves", "formats": ["reel", "carousel"]},
+    {"id": "fabric-apps", "name": "Fabric Apps", "share": 0.15, "share_first_8_weeks": 0.20, "job": "ride Microsoft's push; authority on the newest topic", "formats": ["reel", "carousel"]},
+    {"id": "relatable", "name": "Relatable BI life", "share": 0.12, "job": "reach through sends", "formats": ["reel", "image"]},
+    {"id": "mistakes-myths", "name": "Mistakes and myths", "share": 0.12, "job": "reach and saves", "formats": ["reel", "carousel"]},
+    {"id": "news-ship-or-skip", "name": "News and Ship or Skip", "share": 0.12, "job": "authority, returning viewers", "formats": ["reel"]},
+    {"id": "career-cert", "name": "Career and certification", "share": 0.10, "job": "saves, email signups", "formats": ["carousel"]},
+    {"id": "excel-vs-powerbi", "name": "Excel vs Power BI", "share": 0.08, "job": "reach into the bigger Excel crowd", "formats": ["reel"]},
+    {"id": "report-rehab", "name": "Report Rehab", "share": 0.08, "job": "reach and authority", "formats": ["carousel", "reel"]},
+    {"id": "real-world-cases", "name": "Real-world cases (incl. Weft)", "share": 0.05, "job": "leads and trust", "formats": ["reel", "carousel"]}
+  ],
+  "series": [
+    {"id": "ship-or-skip", "name": "Ship or Skip", "what": "A new feature judged in 45 seconds with a clear verdict", "cover": "verdict-stamp"},
+    {"id": "app-in-a-minute", "name": "App in a Minute", "what": "A prompt or semantic model turned into a working Fabric App", "cover": "before-after"},
+    {"id": "report-rehab", "name": "Report Rehab", "what": "A bad dashboard fixed, before and after", "cover": "before-after"},
+    {"id": "one-dax-line", "name": "One DAX Line", "what": "One formula, one problem solved", "cover": "formula-card"},
+    {"id": "breaking-change", "name": "Breaking Change", "what": "Something stops working, here is what to do", "cover": "breaking-banner"},
+    {"id": "excel-vs-powerbi", "name": "Excel vs Power BI", "what": "Same task, both tools, side by side", "cover": "split-screen"},
+    {"id": "exam-minute", "name": "Exam Minute", "what": "One certification question explained", "cover": "big-number"}
+  ],
+  "structures": [
+    {"id": "pas", "name": "Problem, Agitate, Solve", "best_for": ["mistakes-myths", "quick-wins-dax"]},
+    {"id": "bab", "name": "Before, After, Bridge", "best_for": ["report-rehab", "fabric-apps"]},
+    {"id": "mtp", "name": "Myth, Truth, Proof", "best_for": ["mistakes-myths", "news-ship-or-skip"]},
+    {"id": "countdown", "name": "Countdown", "best_for": ["carousel"]},
+    {"id": "mini-case", "name": "Mini case", "best_for": ["real-world-cases"]},
+    {"id": "niv", "name": "News, Impact, Verdict", "best_for": ["news-ship-or-skip", "fabric-apps"]}
+  ],
+  "carousel_templates": ["cheat-sheet", "mistakes-list", "before-after", "comparison"],
+  "ctas": {
+    "save": "Save this for the next time {situation}.",
+    "share": "Send this to {person}.",
+    "comment": "{easy question} Number only.",
+    "keyword_dm": "Comment {KEYWORD} and I'll send you the {asset}.",
+    "follow": "Follow for one Power BI fix a day.",
+    "debate": "Ship or skip? Tell me why."
+  },
+  "slot_cta": {"save": "save", "share": "share", "talk": "comment"},
+  "hashtags": {"max": 5, "pool": ["#PowerBI", "#DAX", "#MicrosoftFabric", "#FabricApps", "#DataAnalytics", "#PowerQuery", "#Excel", "#BusinessIntelligence", "#PL300", "#DP600"]}
+}
